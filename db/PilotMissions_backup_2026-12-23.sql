@@ -1,0 +1,187 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict b7Pmu9gbHRSwftaZmO0jjts84YNHL8bROMRq36TPirUYtDsv7xBwcHMX50hOzQL
+
+-- Dumped from database version 18.7 (Debian 18.7-1.pgdg13+5)
+-- Dumped by pg_dump version 18.7 (Debian 18.7-1.pgdg13+5)
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: PilotMissions; Type: TABLE; Schema: public; Owner: admin
+--
+
+CREATE TABLE public."PilotMissions" (
+    "Id" bigint NOT NULL,
+    "pilotId" bigint NOT NULL,
+    "Year" integer NOT NULL,
+    "Month" integer NOT NULL,
+    "dayFlyMinutes" integer NOT NULL,
+    "NightFlyMinutes" integer NOT NULL,
+    CONSTRAINT "PilotMissions_Month_check" CHECK ((("Month" >= 1) AND ("Month" <= 12))),
+    CONSTRAINT "PilotMissions_NightFlyMinutes_check" CHECK (("NightFlyMinutes" >= 0)),
+    CONSTRAINT "PilotMissions_dayFlyMinutes_check" CHECK (("dayFlyMinutes" >= 0))
+);
+
+
+ALTER TABLE public."PilotMissions" OWNER TO admin;
+
+--
+-- Name: PilotMissions_Id_seq; Type: SEQUENCE; Schema: public; Owner: admin
+--
+
+ALTER TABLE public."PilotMissions" ALTER COLUMN "Id" ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public."PilotMissions_Id_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Data for Name: PilotMissions; Type: TABLE DATA; Schema: public; Owner: admin
+--
+
+COPY public."PilotMissions" ("Id", "pilotId", "Year", "Month", "dayFlyMinutes", "NightFlyMinutes") FROM stdin;
+1	1001	2024	1	2121	816
+2	1001	2024	2	2272	721
+3	1001	2024	3	1997	703
+4	1001	2024	4	2395	672
+5	1001	2024	5	2638	688
+6	1001	2024	6	2781	687
+7	1001	2024	7	2969	632
+8	1001	2024	8	2562	494
+9	1001	2024	9	2506	719
+10	1001	2024	10	2191	778
+11	1001	2024	11	2155	729
+12	1001	2024	12	2015	821
+13	1001	2025	1	2238	945
+14	1001	2025	2	2275	794
+15	1001	2025	3	2195	810
+16	1001	2025	4	2253	734
+17	1001	2025	5	2486	598
+18	1001	2025	6	2633	475
+19	1001	2025	7	2977	660
+20	1001	2025	8	2888	490
+21	1001	2025	9	2763	505
+22	1001	2025	10	2267	737
+23	1001	2025	11	2409	655
+24	1001	2025	12	1863	733
+25	1001	2026	1	1907	774
+26	1001	2026	2	1897	941
+27	1001	2026	3	2004	739
+28	1001	2026	4	2466	617
+29	1001	2026	5	2365	626
+30	1001	2026	6	2949	636
+31	1001	2026	7	2785	502
+32	1001	2026	8	2508	669
+33	1001	2026	9	2361	590
+34	1001	2026	10	2284	711
+35	1002	2024	1	1747	1152
+36	1002	2024	2	1442	1203
+37	1002	2024	3	1936	1256
+38	1002	2024	4	1824	1059
+39	1002	2024	5	2011	938
+40	1002	2024	6	2158	1009
+41	1002	2024	7	2475	985
+42	1002	2024	8	2278	994
+43	1002	2024	9	1981	1122
+44	1002	2024	10	1925	1137
+45	1002	2024	11	1548	1172
+46	1002	2024	12	1798	1127
+47	1002	2025	1	1270	1290
+48	1002	2025	2	1713	1293
+49	1002	2025	3	1738	1271
+50	1002	2025	4	2124	1012
+51	1002	2025	5	1951	936
+52	1002	2025	6	2147	911
+53	1002	2025	7	2119	980
+54	1002	2025	8	2289	936
+55	1002	2025	9	2302	1093
+56	1002	2025	10	2138	1211
+57	1002	2025	11	1888	1103
+58	1002	2025	12	1505	1354
+59	1002	2026	1	1682	1265
+60	1002	2026	2	1782	1250
+61	1002	2026	3	1778	1072
+62	1002	2026	4	2060	1093
+63	1002	2026	5	2101	1053
+64	1002	2026	6	2214	1052
+65	1002	2026	7	2055	1074
+66	1002	2026	8	2078	961
+67	1002	2026	9	2131	1060
+68	1003	2024	1	2705	694
+69	1003	2024	2	2578	651
+70	1003	2024	3	2543	412
+71	1003	2024	4	2919	575
+72	1003	2024	5	3252	419
+73	1003	2024	6	3305	366
+74	1003	2024	7	3486	403
+75	1003	2024	8	3222	421
+76	1003	2024	9	3348	383
+77	1003	2024	10	2932	433
+78	1003	2024	11	2903	528
+79	1003	2024	12	2778	546
+80	1003	2025	1	2438	633
+81	1003	2025	2	2417	559
+82	1003	2025	3	2836	631
+83	1003	2025	4	2771	425
+84	1003	2025	5	2928	358
+85	1003	2025	6	3205	433
+86	1003	2025	7	3499	205
+87	1003	2025	8	3113	333
+88	1003	2025	9	3294	293
+89	1003	2025	10	2976	531
+90	1003	2025	11	2939	588
+91	1003	2025	12	2467	562
+92	1003	2026	1	2572	672
+93	1003	2026	2	2507	522
+94	1003	2026	3	2687	500
+95	1003	2026	4	2768	372
+96	1003	2026	5	3334	433
+97	1003	2026	6	3290	314
+98	1003	2026	7	3446	383
+99	1003	2026	8	3451	214
+100	1003	2026	9	2864	293
+\.
+
+
+--
+-- Name: PilotMissions_Id_seq; Type: SEQUENCE SET; Schema: public; Owner: admin
+--
+
+SELECT pg_catalog.setval('public."PilotMissions_Id_seq"', 100, true);
+
+
+--
+-- Name: PilotMissions PilotMissions_pkey; Type: CONSTRAINT; Schema: public; Owner: admin
+--
+
+ALTER TABLE ONLY public."PilotMissions"
+    ADD CONSTRAINT "PilotMissions_pkey" PRIMARY KEY ("Id");
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict b7Pmu9gbHRSwftaZmO0jjts84YNHL8bROMRq36TPirUYtDsv7xBwcHMX50hOzQL
+

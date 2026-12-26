@@ -1,0 +1,4 @@
+[{"id":"8c0e4db2-a9a2-44f6-8572-bb9df5e999e7","pilotNumber":"1001","fullName":"Arjun Menon"},{"id":"965a5e42-61b9-4993-96dc-7a5e4b29b1ac","pilotNumber":"1002","fullName":"Sara Thomas"},{"id":"cd2fcb9e-1af1-4a6f-8f52-d68b0872edf7","pilotNumber":"1003","fullName":"David Joseph"}] [200]
+{"pilotId":"1001","year":2025,"month":3,"dayFlyMinutes":2079,"nightFlyMinutes":750,"actualDay":2195,"actualNight":810} [200]
+{"pilotId":"1002","year":2027,"month":1,"dayFlyMinutes":1585,"nightFlyMinutes":1245,"actualDay":null,"actualNight":null} [200]
+There is no history for pilot 9999. [404]

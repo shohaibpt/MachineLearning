@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+*.user
+*.log
+
+# Trained models, written by PilotHours.Trainer
+models/
+
+# ASP.NET Core configuration files
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
