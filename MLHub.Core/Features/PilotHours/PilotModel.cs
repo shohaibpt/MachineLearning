@@ -30,10 +30,30 @@ public class PilotModel
     public ITransformer Train(IEnumerable<MissionRow> rows, string label)
     {
         var data = _ml.Data.LoadFromEnumerable(rows);
-        var pipeline = _ml.Transforms.Categorical.OneHotEncoding("PilotEncoded", nameof(MissionRow.PilotId))
+
+        // Predicts flying minutes from the pilot and the month.
+        // This only describes the steps. Nothing is learned until Fit() is called.
+        //
+        // Example: pilot 1001 in December becomes Features = [1, 0, 0, 0, 1]
+        //   [1, 0, 0]  which pilot: one column each for 1001, 1002, 1003
+        //   [0, 1]     which month: MonthSin and MonthCos for December
+        var pipeline =
+            // 1. Turn the pilot ID into 0/1 columns, with a single 1 marking the pilot.
+            //    An ID is a name, not an amount, so it must not be used as a plain number.
+            _ml.Transforms.Categorical.OneHotEncoding("PilotEncoded", nameof(MissionRow.PilotId))
+
+            // 2. Join all inputs into one column. The trainer looks for the name "Features".
             .Append(_ml.Transforms.Concatenate("Features",
                 "PilotEncoded", nameof(MissionRow.MonthSin), nameof(MissionRow.MonthCos)))
+
+            // 3. Learn to predict the label (day or night minutes) using decision trees.
             .Append(_ml.Regression.Trainers.FastTree(labelColumnName: label));
+
+        // Good to know:
+        // - The trained model includes steps 1 and 2, so new inputs are converted the same way.
+        // - The year is not a feature: December 2026 and December 2027 get the same prediction.
+        // - A pilot who is not in the training data becomes [0, 0, 0]. Retrain to include them.
+        // - Each pilot adds a column, so accuracy may drop with hundreds of pilots.
         return pipeline.Fit(data);
     }
 
