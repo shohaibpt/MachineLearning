@@ -1,11 +1,25 @@
-using MLHub.Api.Features.PilotHours;
-using Scalar.AspNetCore;
+using MLHub.Api.ML.Features.PilotHours;
+using MLHub.Api.ML.Features.PilotHours.Data;
+using MLHub.Api.ML;
+using MLHub.Api.ML.Trainer;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddPilotHoursPrediction(builder.Environment.ContentRootPath, builder.Configuration["Models:Folder"]);
+var connectionString = builder.Configuration.GetConnectionString("MLNetDB")
+    ?? throw new InvalidOperationException("Set the MLNetDB connection string first.");
+builder.Services.AddPilotHoursTraining(connectionString, builder.Environment.ContentRootPath, builder.Configuration["Models:Folder"]);
+
+// "dotnet run -- evaluate" checks the accuracy and exits, without starting the web server.
+var evaluate = args.Contains("evaluate");
+if (!evaluate)
+{
+    builder.Services.AddHostedService<TrainingWorker>();
+}
+
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // Lets the Angular dev server (http://localhost:4200) call this API from the browser.
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
@@ -13,13 +27,33 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 
 var app = builder.Build();
 
+if (evaluate)
+{
+    using var scope = app.Services.CreateScope();
+    var repository = scope.ServiceProvider.GetRequiredService<IPilotRepository>();
+    Evaluation.Run(repository.LoadMissionRows(), new PilotModel());
+    return;
+}
+
 app.UseCors();
 app.MapControllers();
 
-// API reference page at /scalar/v1, for development only.
+// API reference pages at /scalar/v1 and /swagger, for development only.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+
+    // The Scalar.AspNetCore package needs .NET 8, so this page loads Scalar's UI from a CDN instead.
+    app.MapGet("/scalar/v1", () => Results.Content(@"
+        <!doctype html>
+        <html>
+          <head><title>MLHub API</title><meta charset=""utf-8""></head>
+          <body>
+            <script id=""api-reference"" data-url=""/swagger/v1/swagger.json""></script>
+            <script src=""https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.89.0""></script>
+          </body>
+        </html>
+        ", "text/html")).ExcludeFromDescription();
 }
 app.Run();

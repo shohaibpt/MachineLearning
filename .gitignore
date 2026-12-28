@@ -5,7 +5,7 @@ obj/
 *.log
 
 # Trained models, written by PilotHours.Trainer
-models/
+/models/
 
 # ASP.NET Core configuration files
 **/appsettings.json
