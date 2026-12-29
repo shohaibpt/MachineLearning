@@ -17,14 +17,15 @@ var fileLogger = new LoggerConfiguration()
 // Registered this way, not with AddSerilog, which would ignore the levels in appsettings.
 builder.Services.AddSingleton<ILoggerProvider>(_ => new SerilogLoggerProvider(fileLogger, dispose: true));
 
-builder.Services.AddPilotHoursPrediction(builder.Environment.ContentRootPath, builder.Configuration["Models:Folder"]);
+builder.Services.AddPilotHoursPrediction(builder.Configuration, builder.Environment.ContentRootPath);
 var connectionString = builder.Configuration.GetConnectionString("MLNetDB")
     ?? throw new InvalidOperationException("Set the MLNetDB connection string first.");
-builder.Services.AddPilotHoursTraining(connectionString, builder.Environment.ContentRootPath, builder.Configuration["Models:Folder"]);
+builder.Services.AddPilotHoursTraining(builder.Configuration, connectionString, builder.Environment.ContentRootPath);
 
 // "dotnet run -- evaluate" checks the accuracy and exits, without starting the web server.
 var evaluate = args.Contains("evaluate");
-if (!evaluate)
+// Set "TrainingJob:Enabled" to false to turn the background training off.
+if (!evaluate && builder.Configuration.GetValue("TrainingJob:Enabled", true))
 {
     builder.Services.AddHostedService<TrainingWorker>();
 }
