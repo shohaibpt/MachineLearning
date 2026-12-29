@@ -1,4 +1,4 @@
-namespace MLHub.Api.ML.Features.PilotHours.Data;
+namespace MLHub.Api.ML.PilotHourRegression.Data;
 
 // What the rest of the application can ask of the database.
 public interface IPilotRepository

@@ -1,4 +1,4 @@
-namespace MLHub.Api.ML.Models;
+namespace MLHub.Api.ML.PilotHourRegression.Prediction;
 
 public record PilotPrediction(
     string PilotId, int Year, int Month,

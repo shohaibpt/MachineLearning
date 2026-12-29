@@ -1,6 +1,4 @@
-using MLHub.Api.ML.Features.PilotHours;
-
-namespace MLHub.Api.ML.Trainer;
+namespace MLHub.Api.ML.PilotHourRegression.Training;
 
 // Runs in the background: waits, runs the training jobs, and waits again.
 public class TrainingWorker : BackgroundService

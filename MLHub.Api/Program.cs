@@ -1,9 +1,9 @@
-using MLHub.Api.ML.Features.PilotHours;
-using MLHub.Api.ML.Features.PilotHours.Data;
-using MLHub.Api.ML;
-using MLHub.Api.ML.Trainer;
 using Serilog;
 using Serilog.Extensions.Logging;
+using MLHub.Api.ML.PilotHourRegression;
+using MLHub.Api.ML.PilotHourRegression.Data;
+using MLHub.Api.ML.PilotHourRegression.Models;
+using MLHub.Api.ML.PilotHourRegression.Training;
 
 var builder = WebApplication.CreateBuilder(args);
 

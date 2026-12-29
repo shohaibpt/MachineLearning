@@ -1,8 +1,7 @@
-using MLHub.Api.ML;
-using MLHub.Api.ML.Features.PilotHours.Data;
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Data;
+using MLHub.Api.ML.PilotHourRegression.Models;
 
-namespace MLHub.Api.ML.Features.PilotHours;
+namespace MLHub.Api.ML.PilotHourRegression.Training;
 
 // One training run: read the missions, train both models, and save them.
 public class PilotHoursTrainingJob

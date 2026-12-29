@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
-using MLHub.Api.ML.Models;
 
-namespace MLHub.Api.ML;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 // Keeps the saved data in memory, and reads the file again when the trainer replaces it.
 public class ModelStore

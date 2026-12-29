@@ -1,6 +1,7 @@
 using Microsoft.ML;
+using MLHub.Api.ML.PilotHourRegression.Data;
 
-namespace MLHub.Api.ML.Models;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 // Everything the API needs, so it never has to read the database.
 public record TrainedPilotData(

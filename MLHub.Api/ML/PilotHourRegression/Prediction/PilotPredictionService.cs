@@ -1,6 +1,7 @@
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Data;
+using MLHub.Api.ML.PilotHourRegression.Models;
 
-namespace MLHub.Api.ML;
+namespace MLHub.Api.ML.PilotHourRegression.Prediction;
 
 // Answers questions from the data the trainer saved.
 public class PilotPredictionService

@@ -1,4 +1,4 @@
-namespace MLHub.Api.ML.Models;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 public class MissionRow
 {

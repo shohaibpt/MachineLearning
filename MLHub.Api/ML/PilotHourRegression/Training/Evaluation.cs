@@ -1,7 +1,6 @@
-using MLHub.Api.ML;
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Models;
 
-namespace MLHub.Api.ML.Features.PilotHours;
+namespace MLHub.Api.ML.PilotHourRegression.Training;
 
 public static class Evaluation
 {

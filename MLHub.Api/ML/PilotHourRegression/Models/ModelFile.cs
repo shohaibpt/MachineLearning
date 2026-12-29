@@ -1,9 +1,9 @@
 using System.IO.Compression;
 using System.Text.Json;
 using Microsoft.ML;
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Data;
 
-namespace MLHub.Api.ML;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 // Saves the trained data to one file and reads it back.
 // One file means a reader never sees a new day model next to an old night model.

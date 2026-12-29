@@ -1,7 +1,6 @@
 using Microsoft.ML;
-using MLHub.Api.ML.Models;
 
-namespace MLHub.Api.ML;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 public class PilotModel
 {

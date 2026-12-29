@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using MLHub.Api.ML;
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Prediction;
 
-namespace MLHub.Api.ML.Features.PilotHours;
+namespace MLHub.Api.ML.PilotHourRegression.Controllers;
 
 [ApiController]
 [Route("api/predictions")]

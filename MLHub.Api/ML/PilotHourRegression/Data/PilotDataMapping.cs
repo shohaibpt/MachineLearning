@@ -1,7 +1,6 @@
-using MLHub.Api.ML;
-using MLHub.Api.ML.Models;
+using MLHub.Api.ML.PilotHourRegression.Models;
 
-namespace MLHub.Api.ML.Features.PilotHours.Data;
+namespace MLHub.Api.ML.PilotHourRegression.Data;
 
 // Turns database entities into the shapes the models and the API use.
 public static class PilotDataMapping

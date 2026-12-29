@@ -1,6 +1,6 @@
 using Microsoft.ML.Data;
 
-namespace MLHub.Api.ML.Models;
+namespace MLHub.Api.ML.PilotHourRegression.Models;
 
 public class MinutesPrediction
 {
