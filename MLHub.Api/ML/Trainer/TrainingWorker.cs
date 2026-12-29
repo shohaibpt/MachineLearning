@@ -19,7 +19,7 @@ public class TrainingWorker : BackgroundService
         while (!stoppingToken.IsCancellationRequested)
         {
             // TESTING ONLY: train 1 minute from now.
-            var delay = TimeSpan.FromMinutes(1);
+            var delay = TimeSpan.FromMinutes(500);
 
             // PRODUCTION: train every midnight (local time).
             // Remove the testing line above and uncomment the line below.

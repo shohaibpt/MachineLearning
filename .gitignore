@@ -4,6 +4,9 @@ obj/
 *.user
 *.log
 
+# Log files written by the API
+/MLHub.Api/Logs/
+
 # Trained models, written by PilotHours.Trainer
 /models/
 

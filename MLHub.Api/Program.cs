@@ -2,8 +2,20 @@ using MLHub.Api.ML.Features.PilotHours;
 using MLHub.Api.ML.Features.PilotHours.Data;
 using MLHub.Api.ML;
 using MLHub.Api.ML.Trainer;
+using Serilog;
+using Serilog.Extensions.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Also writes the logs to Logs/mlhub-<date>.log, a new file each day, keeping the last 31.
+// Which messages are written is set under "Logging" in appsettings, the same as for the console.
+var fileLogger = new LoggerConfiguration()
+    .MinimumLevel.Verbose()
+    .WriteTo.File(Path.Combine(builder.Environment.ContentRootPath, "Logs", "mlhub-.log"),
+        rollingInterval: RollingInterval.Day, retainedFileCountLimit: 31)
+    .CreateLogger();
+// Registered this way, not with AddSerilog, which would ignore the levels in appsettings.
+builder.Services.AddSingleton<ILoggerProvider>(_ => new SerilogLoggerProvider(fileLogger, dispose: true));
 
 builder.Services.AddPilotHoursPrediction(builder.Environment.ContentRootPath, builder.Configuration["Models:Folder"]);
 var connectionString = builder.Configuration.GetConnectionString("MLNetDB")
