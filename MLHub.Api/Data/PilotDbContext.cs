@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace MLHub.Api.ML.PilotHourRegression.Data;
+namespace MLHub.Api.Data;
 
 // Maps to the tables that already exist. The names are case-sensitive in PostgreSQL.
 public class PilotDbContext : DbContext

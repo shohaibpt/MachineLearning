@@ -1,3 +1,5 @@
+using MLHub.Api.Data;
+
 namespace MLHub.Api.ML.PilotHourRegression.Data;
 
 // What the rest of the application can ask of the database.

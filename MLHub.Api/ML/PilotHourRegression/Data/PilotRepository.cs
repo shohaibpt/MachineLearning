@@ -1,3 +1,4 @@
+using MLHub.Api.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace MLHub.Api.ML.PilotHourRegression.Data;

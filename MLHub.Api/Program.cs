@@ -1,5 +1,6 @@
 using Serilog;
 using Serilog.Extensions.Logging;
+using MLHub.Api.Data;
 using MLHub.Api.ML.PilotHourRegression;
 using MLHub.Api.ML.PilotHourRegression.Data;
 using MLHub.Api.ML.PilotHourRegression.Models;
@@ -17,10 +18,9 @@ var fileLogger = new LoggerConfiguration()
 // Registered this way, not with AddSerilog, which would ignore the levels in appsettings.
 builder.Services.AddSingleton<ILoggerProvider>(_ => new SerilogLoggerProvider(fileLogger, dispose: true));
 
+builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddPilotHoursPrediction(builder.Configuration, builder.Environment.ContentRootPath);
-var connectionString = builder.Configuration.GetConnectionString("MLNetDB")
-    ?? throw new InvalidOperationException("Set the MLNetDB connection string first.");
-builder.Services.AddPilotHoursTraining(builder.Configuration, connectionString, builder.Environment.ContentRootPath);
+builder.Services.AddPilotHoursTraining(builder.Configuration, builder.Environment.ContentRootPath);
 
 // "dotnet run -- evaluate" checks the accuracy and exits, without starting the web server.
 var evaluate = args.Contains("evaluate");

@@ -1,4 +1,4 @@
-namespace MLHub.Api.ML.PilotHourRegression.Data;
+namespace MLHub.Api.Data;
 
 public class PilotEntity
 {

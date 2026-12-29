@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using MLHub.Api.ML.PilotHourRegression.Data;
 using MLHub.Api.ML.PilotHourRegression.Models;
 using MLHub.Api.ML.PilotHourRegression.Prediction;
@@ -25,10 +24,9 @@ public static class PilotHoursRegistration
     // Reads the missions from the database, trains the models and saves the model file.
     public static IServiceCollection AddPilotHoursTraining(
         this IServiceCollection services, IConfiguration configuration,
-        string connectionString, string contentRoot)
+        string contentRoot)
     {
         var modelPath = GetModelPath(configuration, contentRoot);
-        services.AddDbContext<PilotDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<IPilotRepository, PilotRepository>();
         services.AddScoped(provider =>
             ActivatorUtilities.CreateInstance<PilotHoursTrainingJob>(provider, modelPath));
